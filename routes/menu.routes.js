@@ -49,7 +49,6 @@ async function seedMenuIfEmpty() {
       if (initialItems.length > 0) {
         for (const item of initialItems) {
           await MenuItem.create({
-            code: item.code || '',
             name: item.name,
             category: (item.category || '').toLowerCase().trim(),
             productGroup: item.productGroup || 'nước',
@@ -57,7 +56,6 @@ async function seedMenuIfEmpty() {
             description: item.description || '',
             image: item.image || '/assets/images/home/home-bg.avif',
             isBestseller: !!item.isBestseller,
-            likes: item.likes || 0,
             createdBy: item.createdBy || 'Admin Quản Trị',
             updatedBy: item.updatedBy || 'Admin Quản Trị',
             createdAt: item.createdAt ? new Date(item.createdAt) : new Date(),
@@ -65,6 +63,8 @@ async function seedMenuIfEmpty() {
           });
         }
       }
+    } else {
+      await MenuItem.collection.updateMany({}, { $unset: { code: '', likes: '' } });
     }
     hasSeeded = true;
   } catch (err) {
@@ -170,7 +170,7 @@ router.get('/', async (req, res) => {
     }
 
     const items = await MenuItem.find(filter)
-      .sort({ isBestseller: -1, likes: -1, createdAt: -1 })
+      .sort({ isBestseller: -1, createdAt: -1 })
       .lean();
 
     return res.status(200).json({
@@ -235,7 +235,6 @@ router.post('/', async (req, res) => {
       description: description ? description.trim() : '',
       image: image ? image.trim() : '/assets/images/drink_specialty.jpg',
       isBestseller: isBestseller === true || isBestseller === 'true',
-      likes: 0,
       createdBy: changer,
       updatedBy: changer,
       createdAt: now,
@@ -327,43 +326,13 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
-// 5. POST /api/menu/:id/like - Thả tim / like món ăn (lưu số like vào MongoDB và JSON)
-router.post('/:id/like', async (req, res) => {
-  try {
-    const { id } = req.params;
-    const item = await MenuItem.findByIdAndUpdate(
-      id,
-      { $inc: { likes: 1 } },
-      { new: true }
-    );
-
-    if (!item) {
-      return res.status(404).json({ success: false, message: 'Không tìm thấy món để like' });
-    }
-
-    // Đồng bộ file JSON
-    const allItems = await MenuItem.find({}).sort({ createdAt: -1 });
-    syncToMenuJson(allItems);
-
-    return res.status(200).json({
-      success: true,
-      likes: item.likes,
-      message: `Đã thích món "${item.name}"!`
-    });
-  } catch (error) {
-    console.error('Lỗi like món:', error);
-    return res.status(500).json({ success: false, message: 'Lỗi server khi like món' });
-  }
-});
-
-// 6. GET /api/menu/resync - Đồng bộ lại toàn bộ món từ data/menu.json vào MongoDB
+// 5. GET /api/menu/resync - Đồng bộ lại toàn bộ món từ data/menu.json vào MongoDB
 router.get('/resync', async (req, res) => {
   try {
     const initialItems = readMenuJson();
     await MenuItem.deleteMany({});
     for (const item of initialItems) {
       await MenuItem.create({
-        code: item.code || '',
         name: item.name,
         category: (item.category || '').toLowerCase().trim(),
         productGroup: item.productGroup || 'nước',
@@ -371,7 +340,6 @@ router.get('/resync', async (req, res) => {
         description: item.description || '',
         image: item.image || '/assets/images/home/home-bg.avif',
         isBestseller: !!item.isBestseller,
-        likes: item.likes || 0,
         createdBy: item.createdBy || 'Admin Quản Trị',
         updatedBy: item.updatedBy || 'Admin Quản Trị',
         createdAt: item.createdAt ? new Date(item.createdAt) : new Date(),

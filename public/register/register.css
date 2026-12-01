@@ -135,18 +135,3 @@
   font-weight: 800;
   text-decoration: underline;
 }
-
-.otp-box-wrapper {
-  background: var(--body-bg);
-  border: 1.5px solid var(--gray-border);
-  padding: 1.25rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: 1.5rem;
-}
-
-.otp-code-input {
-  letter-spacing: 6px;
-  font-size: 1.4rem;
-  font-weight: 800;
-  text-align: center;
-}

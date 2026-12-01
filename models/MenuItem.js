@@ -1,11 +1,6 @@
 const mongoose = require('mongoose');
 
 const menuItemSchema = new mongoose.Schema({
-  code: {
-    type: String,
-    trim: true,
-    default: ''
-  },
   name: {
     type: String,
     required: [true, 'Tên món là bắt buộc'],
@@ -38,10 +33,6 @@ const menuItemSchema = new mongoose.Schema({
   isBestseller: {
     type: Boolean,
     default: false
-  },
-  likes: {
-    type: Number,
-    default: 0
   },
   createdBy: {
     type: String,

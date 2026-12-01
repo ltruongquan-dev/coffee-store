@@ -23,11 +23,10 @@ cf_store/
 │
 ├── models/                        # Mongoose Models (MongoDB Schema)
 │   ├── User.js                    # Model User (phone, name, password hash, role)
-│   ├── Otp.js                     # Model OTP xác thực SMS (SSM)
 │   └── MenuItem.js                # Model Thực đơn (name, category, price, isBestseller, likes, createdBy, updatedBy, createdAt, updatedAt)
 │
 ├── routes/                        # Backend REST APIs
-│   ├── auth.routes.js             # API Gửi OTP SMS, Đăng ký, Đăng nhập MongoDB
+│   ├── auth.routes.js             # API Đăng ký, Đăng nhập MongoDB
 │   └── menu.routes.js             # API Thực đơn, Admin thêm/sửa món, audit log, like
 │
 └── public/                        # Thư mục giao diện Web Frontend
@@ -37,7 +36,7 @@ cf_store/
     │   ├── common.css             # Theme Trắng Xám & Xanh Pastel, font Plus Jakarta & Inter
     │   ├── navbar.css             # Navbar không có trang chủ, logo về trang chủ
     │   ├── footer.css             # Footer với logo và thông tin liên lạc
-    │   └── shared.js              # Xử lý drawer menu, giỏ hàng, popup SSM, like API
+    │   └── shared.js              # Xử lý drawer menu, giỏ hàng, user auth, like API
     │
     ├── home/                      # 🏠 Trang chủ (Click Logo để về đây)
     │   ├── index.html             # Hero background 100% width, 90vh & 5 khu vực chính

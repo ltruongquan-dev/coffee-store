@@ -20,13 +20,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Connect to MongoDB
-let isMongoConnected = false;
-
 mongoose.connect(MONGODB_URI, {
   serverSelectionTimeoutMS: 5000
 })
 .then(async () => {
-  isMongoConnected = true;
   console.log('✅ Đã kết nối thành công tới MongoDB cơ sở dữ liệu: cf_store');
   // Khởi tạo tài khoản admin mặc định nếu chưa tồn tại trong DB
   try {
@@ -49,7 +46,6 @@ mongoose.connect(MONGODB_URI, {
   }
 })
 .catch((err) => {
-  isMongoConnected = false;
   console.error('❌ Không thể kết nối tới MongoDB:', err.message);
   console.log('👉 Vui lòng đảm bảo MongoDB Server đang chạy trên cổng 27017');
 });

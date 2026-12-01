@@ -1,7 +1,6 @@
 /**
  * CF STORE - REGISTER PAGE SCRIPT
- * Đăng ký tài khoản trực tiếp (Họ tên, SĐT, Mật khẩu) lưu vào MongoDB
- * Đã bỏ phần xác nhận SMS / SSM theo yêu cầu.
+ * Đăng ký tài khoản (Họ tên, SĐT, Mật khẩu) lưu vào MongoDB
  */
 
 document.addEventListener('DOMContentLoaded', () => {

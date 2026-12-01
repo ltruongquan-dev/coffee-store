@@ -30,55 +30,7 @@ function showToast(message, type = 'info', duration = 3200) {
   }, duration);
 }
 
-// 2. Simulated SMS Popup Modal (Xác nhận SMS SSM)
-function showSmsNotificationModal(phone, otpCode, onAutoFill) {
-  const oldModal = document.getElementById('sms-modal-preview');
-  if (oldModal) oldModal.remove();
-
-  const modal = document.createElement('div');
-  modal.id = 'sms-modal-preview';
-  modal.className = 'sms-modal-backdrop';
-  modal.innerHTML = `
-    <div class="sms-phone-card">
-      <div class="sms-phone-header">
-        <div>
-          <strong style="display: block; font-size: 0.95rem; font-weight: 800; color: #000000;">Tin nhắn hệ thống xác thực (SSM)</strong>
-          <span style="font-size: 0.8rem; color: #000000; font-weight: 500;">Gửi tới: ${phone}</span>
-        </div>
-      </div>
-      <div class="sms-bubble">
-        <p style="margin-bottom: 6px; font-weight: 600;">[FOXTAIL] Mã xác thực đăng ký tài khoản của bạn là:</p>
-        <div class="sms-code-highlight">${otpCode}</div>
-        <p style="font-size: 0.8rem; color: #000000; font-weight: 400; margin-top: 4px;">Mã có hiệu lực trong 5 phút. Vui lòng không chia sẻ mã này.</p>
-      </div>
-      <div style="display: flex; gap: 8px;">
-        <button id="btn-copy-otp" class="btn btn-primary btn-sm" style="flex: 1;">Sao chép mã (${otpCode})</button>
-        <button id="btn-close-sms" class="btn btn-outline btn-sm">Đóng</button>
-      </div>
-    </div>
-  `;
-
-  document.body.appendChild(modal);
-
-  const copyBtn = modal.querySelector('#btn-copy-otp');
-  const closeBtn = modal.querySelector('#btn-close-sms');
-
-  copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText(otpCode).catch(() => {});
-    showToast(`Đã sao chép mã OTP: ${otpCode}`, 'success');
-    if (typeof onAutoFill === 'function') {
-      onAutoFill(otpCode);
-    }
-    modal.remove();
-  });
-
-  closeBtn.addEventListener('click', () => modal.remove());
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.remove();
-  });
-}
-
-// 3. Cart State Helper
+// 2. Cart State Helper
 function getCart() {
   try {
     return JSON.parse(localStorage.getItem('cf_cart')) || [];
@@ -115,36 +67,6 @@ function addToCart(product) {
   }
   saveCart(cart);
   showToast(`Đã thêm "${product.name}" vào giỏ hàng`, 'success');
-}
-
-// Helper mua ngay: thêm vào giỏ và chuyển đến trang giỏ hàng
-function buyNow(product) {
-  addToCart(product);
-  setTimeout(() => {
-    window.location.href = '/cart/';
-  }, 250);
-}
-
-// 4. Like / Yêu thích món ăn (Lưu vào MongoDB và cập nhật giao diện)
-async function likeMenuItem(id, btn) {
-  try {
-    const res = await fetch(`/api/menu/${id}/like`, { method: 'POST' });
-    const data = await res.json();
-    if (data.success) {
-      if (btn) {
-        const countSpan = btn.querySelector('.like-count');
-        if (countSpan) countSpan.textContent = data.likes;
-        btn.classList.add('liked');
-        const icon = btn.querySelector('i');
-        if (icon) {
-          icon.className = 'fa-solid fa-thumbs-up';
-        }
-      }
-      showToast('Cảm ơn bạn đã thích món này!', 'info');
-    }
-  } catch (err) {
-    console.error('Lỗi khi like món:', err);
-  }
 }
 
 // 4. Auth State Helper & Phân quyền Admin

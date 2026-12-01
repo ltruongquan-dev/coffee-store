@@ -30,11 +30,9 @@ async function loadAdminMenuItems() {
     document.getElementById('stat-total-items').textContent = items.length;
     const bsCount = items.filter(i => i.isBestseller).length;
     document.getElementById('stat-bestsellers').textContent = bsCount;
-    const totalLikes = items.reduce((sum, i) => sum + (i.likes || 0), 0);
-    document.getElementById('stat-likes').textContent = totalLikes;
 
     if (items.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-muted);">Chưa có món nào trong thực đơn.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Chưa có món nào trong thực đơn.</td></tr>';
       return;
     }
 
@@ -58,7 +56,6 @@ async function loadAdminMenuItems() {
           </td>
           <td><span class="table-badge-cat">${item.category}</span></td>
           <td><strong>${formatVND(item.price)}</strong></td>
-          <td>${item.likes || 0}</td>
           <td>
             <div class="table-audit-meta">
               <div>Người sửa: <strong>${changer}</strong></div>

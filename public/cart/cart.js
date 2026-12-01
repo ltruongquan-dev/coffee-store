@@ -391,7 +391,7 @@ function selectPaymentMethod(method) {
           <span class="card-brand-badge"><i class="fa-solid fa-credit-card"></i> ATM Nội Địa (Napas)</span>
         </div>
         <p style="font-size: 0.95rem; color: #333; line-height: 1.6; margin-bottom: 1rem;">
-          Đơn hàng sẽ được chuyển hướng an toàn tới Cổng thanh toán quốc tế VNPAY / OnePay có hỗ trợ 3D-Secure và xác thực OTP bảo mật từ ngân hàng phát hành thẻ của bạn.
+          Đơn hàng sẽ được chuyển hướng an toàn tới Cổng thanh toán quốc tế VNPAY / OnePay có hỗ trợ 3D-Secure từ ngân hàng phát hành thẻ của bạn.
         </p>
         <div class="card-mock-form">
           <div class="form-group">
