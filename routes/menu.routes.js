@@ -65,6 +65,8 @@ async function seedMenuIfEmpty() {
       }
     } else {
       await MenuItem.collection.updateMany({}, { $unset: { code: '', likes: '' } });
+      await MenuItem.collection.updateMany({ createdBy: 'Diệu Linh' }, { $set: { createdBy: 'T.Quan' } });
+      await MenuItem.collection.updateMany({ updatedBy: 'Diệu Linh' }, { $set: { updatedBy: 'T.Quan' } });
     }
     hasSeeded = true;
   } catch (err) {
@@ -204,6 +206,12 @@ function normalizeCategory(cat) {
   return c;
 }
 
+function getProductGroupFromCategory(normCategory) {
+  if (normCategory === 'bánh') return 'bánh';
+  if (normCategory === 'combo bánh nước') return 'combo';
+  return 'nước';
+}
+
 // 2. POST /api/menu - Admin thêm món mới vào thực đơn (lưu MongoDB, ghi người tạo và thời gian)
 router.post('/', async (req, res) => {
   try {
@@ -231,6 +239,7 @@ router.post('/', async (req, res) => {
     const newItem = await MenuItem.create({
       name: name.trim(),
       category: normCategory,
+      productGroup: getProductGroupFromCategory(normCategory),
       price: Number(price),
       description: description ? description.trim() : '',
       image: image ? image.trim() : '/assets/images/drink_specialty.jpg',
@@ -273,7 +282,10 @@ router.put('/:id', async (req, res) => {
     if (name) updateFields.name = name.trim();
     if (category) {
       const nc = normalizeCategory(category);
-      if (nc) updateFields.category = nc;
+      if (nc) {
+        updateFields.category = nc;
+        updateFields.productGroup = getProductGroupFromCategory(nc);
+      }
     }
     if (price !== undefined) updateFields.price = Number(price);
     if (description !== undefined) updateFields.description = description.trim();

@@ -23,32 +23,32 @@ app.use(express.static(path.join(__dirname, 'public')));
 mongoose.connect(MONGODB_URI, {
   serverSelectionTimeoutMS: 5000
 })
-.then(async () => {
-  console.log('✅ Đã kết nối thành công tới MongoDB cơ sở dữ liệu: cf_store');
-  // Khởi tạo tài khoản admin mặc định nếu chưa tồn tại trong DB
-  try {
-    const User = require('./models/User');
-    const bcrypt = require('bcryptjs');
-    const adminExists = await User.findOne({ $or: [{ role: 'admin' }, { phone: '0909000000' }] });
-    if (!adminExists) {
-      const salt = await bcrypt.genSalt(10);
-      const hashedPassword = await bcrypt.hash('admin123', salt);
-      await User.create({
-        phone: '0909000000',
-        name: 'Chủ Quán (Admin FOXTAIL)',
-        password: hashedPassword,
-        role: 'admin'
-      });
-      console.log('👑 Đã tạo tài khoản Admin mặc định trong DB: SĐT 0909000000 / MK admin123');
+  .then(async () => {
+    console.log('✅ Đã kết nối thành công tới MongoDB cơ sở dữ liệu: cf_store');
+    // Khởi tạo tài khoản admin mặc định nếu chưa tồn tại trong DB
+    try {
+      const User = require('./models/User');
+      const bcrypt = require('bcryptjs');
+      const adminExists = await User.findOne({ $or: [{ role: 'admin' }, { phone: '0909000000' }] });
+      if (!adminExists) {
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash('admin123', salt);
+        await User.create({
+          phone: '0909000000',
+          name: 'Chủ Quán (Admin FOXTAIL)',
+          password: hashedPassword,
+          role: 'admin'
+        });
+        console.log('👑 Đã tạo tài khoản Admin mặc định trong DB: SĐT 0909000000 / MK admin123');
+      }
+    } catch (seedErr) {
+      console.error('Lỗi seed admin:', seedErr.message);
     }
-  } catch (seedErr) {
-    console.error('Lỗi seed admin:', seedErr.message);
-  }
-})
-.catch((err) => {
-  console.error('❌ Không thể kết nối tới MongoDB:', err.message);
-  console.log('👉 Vui lòng đảm bảo MongoDB Server đang chạy trên cổng 27017');
-});
+  })
+  .catch((err) => {
+    console.error('❌ Không thể kết nối tới MongoDB:', err.message);
+    console.log('👉 Vui lòng đảm bảo MongoDB Server đang chạy trên cổng 27017');
+  });
 
 // API Routes
 app.use('/api/auth', authRoutes);
@@ -71,15 +71,15 @@ app.get('/', (req, res) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`\n=================================================`);
-  console.log(`🦊 FOXTAIL Web App Server đang chạy tại:`);
-  console.log(`👉 http://localhost:${PORT}`);
-  console.log(`👉 Trang chủ:    http://localhost:${PORT}/home/`);
-  console.log(`👉 Cà phê:      http://localhost:${PORT}/coffee/`);
-  console.log(`👉 Thực đơn:    http://localhost:${PORT}/menu/`);
-  console.log(`👉 Về chúng tôi: http://localhost:${PORT}/about/`);
-  console.log(`👉 Liên hệ:     http://localhost:${PORT}/contact/`);
-  console.log(`👉 Giỏ hàng:    http://localhost:${PORT}/cart/`);
-  console.log(`👉 Đăng ký:     http://localhost:${PORT}/register/`);
-  console.log(`👉 Đăng nhập:   http://localhost:${PORT}/login/`);
+  console.log(` FOXTAIL Web App Server đang chạy tại:`);
+  console.log(` http://localhost:${PORT}`);
+  console.log(` Trang chủ:    http://localhost:${PORT}/home/`);
+  console.log(` Cà phê:      http://localhost:${PORT}/coffee/`);
+  console.log(` Thực đơn:    http://localhost:${PORT}/menu/`);
+  console.log(` Về chúng tôi: http://localhost:${PORT}/about/`);
+  console.log(` Liên hệ:     http://localhost:${PORT}/contact/`);
+  console.log(` Giỏ hàng:    http://localhost:${PORT}/cart/`);
+  console.log(` Đăng ký:     http://localhost:${PORT}/register/`);
+  console.log(` Đăng nhập:   http://localhost:${PORT}/login/`);
   console.log(`=================================================\n`);
 });

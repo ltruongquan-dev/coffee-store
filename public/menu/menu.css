@@ -35,7 +35,7 @@
   background: var(--card-bg);
   border-bottom: 1.5px solid var(--gray-border);
   position: sticky;
-  top: 0;
+  top: var(--header-height);
   z-index: 90;
   box-shadow: 0 2px 10px rgba(48, 26, 18, 0.06);
   padding: 0.65rem 0 0.55rem;

@@ -206,8 +206,9 @@ function filterItems() {
     list = list.filter(item => {
       const group = (item.productGroup || '').toLowerCase().trim();
       const cat = (item.category || '').toLowerCase().trim();
-      if (group === 'nước') return true;
-      return cat !== 'bánh' && !cat.includes('bánh') && !cat.includes('combo');
+      if (group === 'combo' || cat.includes('combo')) return false;
+      if (group === 'bánh' || cat.includes('bánh')) return false;
+      return true;
     });
 
     if (currentCategory !== 'all') {
@@ -220,6 +221,7 @@ function filterItems() {
     list = list.filter(item => {
       const group = (item.productGroup || '').toLowerCase().trim();
       const cat = (item.category || '').toLowerCase().trim();
+      if (group === 'combo' || cat.includes('combo')) return false;
       return group === 'bánh' || cat === 'bánh' || cat.includes('bánh');
     });
   } else if (currentProductGroup === 'combo') {
