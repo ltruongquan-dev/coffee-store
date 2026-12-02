@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Đang kiểm tra MongoDB... ⏳';
+    submitBtn.innerHTML = 'Đang đăng nhập...';
 
     try {
       const response = await fetch('/api/auth/login', {
